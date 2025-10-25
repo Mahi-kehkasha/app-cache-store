@@ -1,0 +1,377 @@
+{
+  "info": {
+    "name": "Cache Service API",
+    "description": "Complete API collection for Redis-based cache service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "test_key",
+      "value": "test_key_123",
+      "type": "string"
+    },
+    {
+      "key": "test_value",
+      "value": "{\"message\": \"Hello Cache!\", \"timestamp\": \"2024-01-01T00:00:00Z\"}",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Service Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cache Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/health",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cache Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/stats",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "stats"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Basic Cache Operations",
+      "item": [
+        {
+          "name": "Check Key Exists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/check/{{test_key}}",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "check", "{{test_key}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Value by Key",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/get/{{test_key}}",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "get", "{{test_key}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Value in Cache",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"{{test_key}}\",\n  \"value\": {\n    \"message\": \"Hello Cache!\",\n    \"timestamp\": \"2024-01-01T00:00:00Z\",\n    \"data\": {\n      \"totalCost\": 150000,\n      \"breakdown\": {\n        \"materials\": 80000,\n        \"labor\": 50000,\n        \"overhead\": 20000\n      }\n    }\n  },\n  \"ttl\": 600\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/set",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "set"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Key",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/delete/{{test_key}}",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "delete", "{{test_key}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Advanced Operations",
+      "item": [
+        {
+          "name": "Get Keys by Pattern",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/keys/user:*",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "keys", "user:*"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get TTL for Key",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/ttl/{{test_key}}",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "ttl", "{{test_key}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Multiple Values",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"user:1\": {\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\",\n      \"role\": \"admin\"\n    },\n    \"user:2\": {\n      \"name\": \"Jane Smith\",\n      \"email\": \"jane@example.com\",\n      \"role\": \"user\"\n    },\n    \"cost_estimate:project:123\": {\n      \"totalCost\": 250000,\n      \"breakdown\": {\n        \"materials\": 120000,\n        \"labor\": 80000,\n        \"overhead\": 50000\n      },\n      \"timestamp\": \"2024-01-01T12:00:00Z\"\n    }\n  },\n  \"ttl\": 300\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/mset",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "mset"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Multiple Values",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keys\": [\n    \"user:1\",\n    \"user:2\",\n    \"user:3\",\n    \"cost_estimate:project:123\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/mget",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "mget"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Clear All Cache",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/clear",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "clear"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cost Estimator Examples",
+      "item": [
+        {
+          "name": "Cache Cost Estimation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"cost_estimate:villa:2000:2:mumbai:premium\",\n  \"value\": {\n    \"projectType\": \"Villa\",\n    \"area\": 2000,\n    \"floors\": 2,\n    \"region\": \"Mumbai\",\n    \"quality\": \"Premium\",\n    \"totalCost\": 5000000,\n    \"costPerSqft\": 1250,\n    \"breakdown\": {\n      \"structure\": {\n        \"cement\": { \"qty\": 800, \"rate\": 400, \"subtotal\": 320000 },\n        \"steel\": { \"qty\": 7000, \"rate\": 60, \"subtotal\": 420000 },\n        \"sand\": { \"qty\": 1600, \"rate\": 25, \"subtotal\": 40000 },\n        \"bricks\": { \"qty\": 15000, \"rate\": 8, \"subtotal\": 120000 }\n      },\n      \"finishing\": {\n        \"interiorPainting\": { \"qty\": 4400, \"rate\": 25, \"subtotal\": 110000 },\n        \"exteriorPainting\": { \"qty\": 800, \"rate\": 30, \"subtotal\": 24000 },\n        \"flooring\": { \"qty\": 2000, \"rate\": 150, \"subtotal\": 300000 }\n      }\n    },\n    \"timestamp\": \"2024-01-01T12:00:00Z\",\n    \"calculationTime\": 45\n  },\n  \"ttl\": 600\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/set",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "set"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cached Cost Estimation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/get/cost_estimate:villa:2000:2:mumbai:premium",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "get", "cost_estimate:villa:2000:2:mumbai:premium"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Cost Estimation Cache",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/check/cost_estimate:villa:2000:2:mumbai:premium",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "check", "cost_estimate:villa:2000:2:mumbai:premium"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Testing",
+      "item": [
+        {
+          "name": "Invalid Key (Empty)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cache/get/",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "get", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Set Request (Missing Value)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"test_key\",\n  \"ttl\": 600\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/set",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "set"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid TTL (Negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"test_key\",\n  \"value\": {\"message\": \"test\"},\n  \"ttl\": -100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cache/set",
+              "host": ["{{base_url}}"],
+              "path": ["cache", "set"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set timestamp for requests",
+          "pm.globals.set('timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Basic response validation",
+          "pm.test('Response status code is successful', function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+          "});",
+          "",
+          "pm.test('Response has success field', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('success');",
+          "});",
+          "",
+          "pm.test('Response has timestamp', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('timestamp');",
+          "});",
+          "",
+          "// Log response for debugging",
+          "console.log('Response:', pm.response.json());"
+        ]
+      }
+    }
+  ]
+}
